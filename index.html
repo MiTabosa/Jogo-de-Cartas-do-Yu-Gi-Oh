@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="/src/styles/reset.css">
+    <link rel="stylesheet" href="/src/styles/main.css">
+    <link rel="stylesheet" href="/src/styles/containers_and_frames.css">
+    <link rel="stylesheet" href="/src/styles/buttons.css">
+   
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@100;300;400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="shortcut icon" href="./src/assets/favicon/Favicon.ico" type="image/x-icon">
+
+    <title>Yu-Gi-Oh Épico</title>
+</head>
+
+<body>
+
+    <audio id="musica-fundo" loop>
+        <source src="./src/assets/audios/egyptian_duel.mp3" type="audio/mp3" />
+    </audio>
+
+    <div class="video-fundo">
+        <video class="video" autoplay loop muted>
+            <source src="./src/assets/video/yugi.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="painel-principal">
+        <div class="painel-esquerdo quadro-dourado">
+
+            <div class="placar quadro">
+                <span id="pontuacao">Vitórias: 0 | Derrotas: 0</span>
+                <span id="rodadas">Rodada: 1</span>
+            </div>
+
+            <div class="avatar-menu">
+                <img id="imagem-carta">
+            </div>
+
+            <div class="detalhes-carta quadro">
+                <p id="nome-carta">Selecione</p>
+                <p id="tipo-carta">Carta</p>
+            </div>
+
+            <button id="resetar-placar" class="botao-rpgui">Resetar Placar</button>
+            <label for="controle-volume">Volume:</label>
+            <input id="controle-volume" type="range" min="0" max="1" step="0.1" value="0.5">
+
+        </div>
+
+        <div class="painel-direito">
+
+            <div class="container-cartas">
+                <div class="caixa-cartas quadro" id="cartas-computador"> </div>
+
+                <div class="duelo">
+                    <div class="duelo-topo">
+
+                        <div class="campo-carta">
+                            <img id="carta-jogador" height="180px" width="125px">
+                        </div>
+
+                        <img src="./src/assets/icons/millenium2.png" height="100px">
+
+                        <div class="campo-carta">
+                            <img id="carta-computador" height="180px" width="125px">
+                        </div>
+                    </div>
+
+                    <div class="duelo-mensagem" id="mensagem-duelo"></div>
+
+                    <div class="duelo-baixo">
+                        <button id="proximo-duelo" class="botao-rpgui" onclick="reiniciarDuelo()">CONTINUAR</button>
+                    </div>
+                </div>
+
+                <div class="caixa-cartas quadro" id="cartas-jogador"> </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/src/scripts/engine.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+</body>
+
+</html>
